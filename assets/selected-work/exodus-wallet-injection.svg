@@ -7,6 +7,10 @@
       <stop offset="0" stop-color="#1c1c20" stop-opacity=".55"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="exodusGrad" x1="256.9" y1="320.6" x2="171.3" y2="-32.9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B46F9"/>
+      <stop offset="1" stop-color="#BBFBE0"/>
+    </linearGradient>
     <style>
       .dot { animation: pulse 2.6s ease-in-out infinite; }
       @keyframes pulse { 50% { opacity: .3; } }
@@ -20,9 +24,7 @@
   <rect x="0.5" y="0.5" width="895" height="175" rx="19.5" fill="none" stroke="#1f1f23"/>
 
   <rect x="32" y="50" width="76" height="76" rx="18" fill="#09090b" stroke="#27272a"/>
-  <rect x="52" y="74" width="36" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-  <path d="M60 83l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M70 93h8" fill="none" stroke="#a1a1aa" stroke-width="2.2" stroke-linecap="round"/>
+  <g transform="translate(46 64) scale(.16)"><path d="M298.203 83.7645L170.449 0V46.8332L252.405 100.089L242.763 130.598H170.449V169.402H242.763L252.405 199.911L170.449 253.167V300L298.203 216.503L277.313 150.134L298.203 83.7645Z" fill="url(#exodusGrad)"/><path d="M59.3007 169.402H131.346V130.598H59.0329L49.6589 100.089L131.346 46.8332V0L3.59253 83.7645L24.4831 150.134L3.59253 216.503L131.614 300V253.167L49.6589 199.911L59.3007 169.402Z" fill="url(#exodusGrad)"/></g>
 
   <text x="132" y="64" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-.4">Exodus-wallet-injection</text>
   <text x="132" y="98" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400">Windows / Electron reverse engineering and automation proof of concept</text>

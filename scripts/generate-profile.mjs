@@ -170,25 +170,45 @@ async function fetchViews(username) {
   }
 }
 
+const STACK = ['Go', 'JavaScript', 'TypeScript', 'Python', 'Bash', 'Bun', 'Git', 'GitHub Actions', 'Windows', 'Linux'];
+
 function renderBanner(displayName, avatar, views = '0') {
+  const width = 896;
+  const height = 224;
   const name = String(displayName).trim() || USERNAME;
   const nameText = fitText(name, 500, 60, 34, true);
   const cx = 95;
+  const cy = 82;
   const imageX = cx - 48;
+  const imageY = cy - 48;
   const textX = 168;
-  const nameBaseline = Number((80 + nameText.size * 0.35).toFixed(1));
+  const nameBaseline = Number((cy + nameText.size * 0.35).toFixed(1));
   const viewsText = String(views || '0');
-  const pillW = Math.max(108, Math.round(68 + Math.max(estimateWidth('VIEWS', 10.5, true), estimateWidth(viewsText, 19, true))));
-  const pillX = 896 - 40 - pillW;
+  const pillW = Math.max(132, Math.round(84 + Math.max(estimateWidth('VIEWS', 11.5, true) + 5, estimateWidth(viewsText, 30, true))));
+  const pillX = width - 40 - pillW;
   const round = (n) => Number(n.toFixed(1));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="896" height="160" viewBox="0 0 896 160" role="img" aria-labelledby="bannerTitle bannerDesc">
+  const chipH = 30;
+  const chipY = 170;
+  const chipGap = 8;
+  const chips = STACK.map((label) => ({ label, width: Math.round(estimateWidth(label, 12.5, true) + 28) }));
+  const chipsWidth = chips.reduce((sum, chip) => sum + chip.width, 0) + chipGap * (chips.length - 1);
+  let chipX = (width - chipsWidth) / 2;
+  const stackSvg = chips
+    .map((chip) => {
+      const x = chipX;
+      chipX += chip.width + chipGap;
+      return `<rect x="${round(x)}" y="${chipY}" width="${chip.width}" height="${chipH}" rx="15" fill="#09090b" stroke="#27272a"/><text x="${round(x + chip.width / 2)}" y="${chipY + 19.5}" text-anchor="middle" fill="#d4d4d8" font-family="${FONT}" font-size="12.5" font-weight="600">${esc(chip.label)}</text>`;
+    })
+    .join('\n    ');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">${esc(name)}</title>
-  <desc id="bannerDesc">${esc(name)} profile banner with avatar and ${esc(viewsText)} views</desc>
+  <desc id="bannerDesc">${esc(name)} profile banner with avatar, stack and ${esc(viewsText)} views</desc>
   <!-- views:${esc(viewsText)} -->
   <defs>
-    <clipPath id="frame"><rect width="896" height="160" rx="20"/></clipPath>
-    <clipPath id="avatarClip"><circle cx="${cx}" cy="80" r="48"/></clipPath>
+    <clipPath id="frame"><rect width="${width}" height="${height}" rx="20"/></clipPath>
+    <clipPath id="avatarClip"><circle cx="${cx}" cy="${cy}" r="48"/></clipPath>
     <radialGradient id="halo" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#27272a" stop-opacity="0.55"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
@@ -197,42 +217,46 @@ function renderBanner(displayName, avatar, views = '0') {
       .identity { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
       .name { animation: rise .9s cubic-bezier(.2,.7,.2,1) .12s both; }
       .views { animation: rise .9s cubic-bezier(.2,.7,.2,1) .2s both; }
+      .stack { animation: rise .9s cubic-bezier(.2,.7,.2,1) .28s both; }
       @keyframes rise {
         from { opacity: 0; transform: translateY(9px); }
         to { opacity: 1; transform: translateY(0); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .identity, .name, .views { animation: none; }
+        .identity, .name, .views, .stack { animation: none; }
       }
     </style>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="896" height="160" fill="#000000"/>
-    <circle cx="${cx}" cy="80" r="150" fill="url(#halo)"/>
+    <rect width="${width}" height="${height}" fill="#000000"/>
+    <circle cx="${cx}" cy="${cy}" r="170" fill="url(#halo)"/>
     <path fill="#08080a">
       <animate attributeName="d" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.333;0.667;1" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1"
-        values="M0 116 Q224 148 448 124 T896 122 L896 160 L0 160 Z;M0 126 Q224 98 448 118 T896 136 L896 160 L0 160 Z;M0 132 Q224 150 448 128 T896 112 L896 160 L0 160 Z;M0 116 Q224 148 448 124 T896 122 L896 160 L0 160 Z"/>
+        values="M0 176 Q224 208 448 184 T896 182 L896 224 L0 224 Z;M0 186 Q224 158 448 178 T896 196 L896 224 L0 224 Z;M0 192 Q224 210 448 188 T896 172 L896 224 L0 224 Z;M0 176 Q224 208 448 184 T896 182 L896 224 L0 224 Z"/>
     </path>
     <path fill="#0f0f12" opacity=".9">
       <animate attributeName="d" dur="18s" begin="-9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.333;0.667;1" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1"
-        values="M0 130 Q224 108 448 134 T896 128 L896 160 L0 160 Z;M0 138 Q224 156 448 120 T896 142 L896 160 L0 160 Z;M0 120 Q224 140 448 138 T896 114 L896 160 L0 160 Z;M0 130 Q224 108 448 134 T896 128 L896 160 L0 160 Z"/>
+        values="M0 190 Q224 168 448 194 T896 188 L896 224 L0 224 Z;M0 198 Q224 216 448 180 T896 200 L896 224 L0 224 Z;M0 180 Q224 200 448 198 T896 174 L896 224 L0 224 Z;M0 190 Q224 168 448 194 T896 188 L896 224 L0 224 Z"/>
     </path>
   </g>
-  <rect x="0.5" y="0.5" width="895" height="159" rx="19.5" fill="none" stroke="#1f1f23"/>
+  <rect x="0.5" y="0.5" width="895" height="223" rx="19.5" fill="none" stroke="#1f1f23"/>
   <g class="identity">
-    <circle cx="${cx}" cy="80" r="55" fill="none" stroke="#16161a" stroke-width="1"/>
-    <circle cx="${cx}" cy="80" r="50" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
-    <image x="${imageX}" y="32" width="96" height="96" href="data:${avatar.mime};base64,${avatar.base64}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+    <circle cx="${cx}" cy="${cy}" r="55" fill="none" stroke="#16161a" stroke-width="1"/>
+    <circle cx="${cx}" cy="${cy}" r="50" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+    <image x="${imageX}" y="${imageY}" width="96" height="96" href="data:${avatar.mime};base64,${avatar.base64}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
   </g>
   <text class="name" x="${textX}" y="${nameBaseline}" fill="#ffffff" font-family="${FONT}" font-size="${nameText.size}" font-weight="700" letter-spacing="-1.6">${esc(nameText.text)}</text>
   <g class="views">
-    <rect x="${pillX}" y="55" width="${pillW}" height="50" rx="25" fill="#09090b" stroke="#27272a"/>
-    <g transform="translate(${pillX + 16}, 68)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="${pillX}" y="50" width="${pillW}" height="64" rx="32" fill="#09090b" stroke="#27272a"/>
+    <g transform="translate(${pillX + 18}, 68) scale(1.17)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2 12s3.5-6.3 10-6.3S22 12 22 12s-3.5 6.3-10 6.3S2 12 2 12z"/>
       <circle cx="12" cy="12" r="2.8"/>
     </g>
-    <text x="${pillX + 50}" y="74" fill="#a1a1aa" font-family="${FONT}" font-size="10.5" font-weight="600" letter-spacing="1.1">VIEWS</text>
-    <text x="${pillX + 50}" y="95" fill="#ffffff" font-family="${FONT}" font-size="19" font-weight="700">${esc(viewsText)}</text>
+    <text x="${pillX + 56}" y="74" fill="#a1a1aa" font-family="${FONT}" font-size="11.5" font-weight="600" letter-spacing="1.2">VIEWS</text>
+    <text x="${pillX + 56}" y="101" fill="#ffffff" font-family="${FONT}" font-size="30" font-weight="700">${esc(viewsText)}</text>
+  </g>
+  <g class="stack">
+    ${stackSvg}
   </g>
 </svg>`;
 }
@@ -253,6 +277,32 @@ function renderLinkCard({ icon, label, handle }) {
 </svg>`;
 }
 
+const EXODUS_ICON_REPOS = new Set(['exodus-wallet-injection']);
+
+const EXODUS_DEFS = `<linearGradient id="exodusGrad" x1="256.9" y1="320.6" x2="171.3" y2="-32.9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B46F9"/>
+      <stop offset="1" stop-color="#BBFBE0"/>
+    </linearGradient>`;
+
+const EXODUS_PATHS = `<path d="M298.203 83.7645L170.449 0V46.8332L252.405 100.089L242.763 130.598H170.449V169.402H242.763L252.405 199.911L170.449 253.167V300L298.203 216.503L277.313 150.134L298.203 83.7645Z" fill="url(#exodusGrad)"/><path d="M59.3007 169.402H131.346V130.598H59.0329L49.6589 100.089L131.346 46.8332V0L3.59253 83.7645L24.4831 150.134L3.59253 216.503L131.614 300V253.167L49.6589 199.911L59.3007 169.402Z" fill="url(#exodusGrad)"/>`;
+
+function renderRepoIcon(repo, variant) {
+  if (EXODUS_ICON_REPOS.has(repo.name.toLowerCase())) {
+    if (variant === 'feature') return `<g transform="translate(46 64) scale(.16)">${EXODUS_PATHS}</g>`;
+    return `<g transform="translate(36 42) scale(.1133)">${EXODUS_PATHS}</g>`;
+  }
+  if (variant === 'feature') {
+    return `<rect x="52" y="74" width="36" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+  <path d="M60 83l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 93h8" fill="none" stroke="#a1a1aa" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
+  return `<g transform="translate(9.6 4.44) scale(.62)">
+    <rect x="52" y="74" width="36" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+    <path d="M60 83l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 93h8" fill="none" stroke="#a1a1aa" stroke-width="2.6" stroke-linecap="round"/>
+  </g>`;
+}
+
 function repoMeta(repo) {
   const key = repo.name.toLowerCase();
   const rawDescription = DESCRIPTION_OVERRIDES[key] ?? repo.description ?? 'No description provided';
@@ -268,6 +318,7 @@ function repoMeta(repo) {
 
 function renderFeatureCard(repo) {
   const meta = repoMeta(repo);
+  const hasExodusIcon = EXODUS_ICON_REPOS.has(repo.name.toLowerCase());
   const title = fitText(repo.name, 640, 27, 18, true);
   const descLines = wrapText(meta.description, 76, 2);
   const descY = descLines.length === 1 ? [98] : [85, 103];
@@ -295,6 +346,7 @@ function renderFeatureCard(repo) {
       <stop offset="0" stop-color="#1c1c20" stop-opacity=".55"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
+    ${hasExodusIcon ? EXODUS_DEFS : ''}
     <style>
       .dot { animation: pulse 2.6s ease-in-out infinite; }
       @keyframes pulse { 50% { opacity: .3; } }
@@ -308,9 +360,7 @@ function renderFeatureCard(repo) {
   <rect x="0.5" y="0.5" width="895" height="175" rx="19.5" fill="none" stroke="#1f1f23"/>
 
   <rect x="32" y="50" width="76" height="76" rx="18" fill="#09090b" stroke="#27272a"/>
-  <rect x="52" y="74" width="36" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-  <path d="M60 83l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M70 93h8" fill="none" stroke="#a1a1aa" stroke-width="2.2" stroke-linecap="round"/>
+  ${renderRepoIcon(repo, 'feature')}
 
   <text x="132" y="${descLines.length === 1 ? 64 : 55}" fill="#ffffff" font-family="${FONT}" font-size="${title.size}" font-weight="700" letter-spacing="-.4">${esc(title.text)}</text>
   ${descSvg}
@@ -331,6 +381,7 @@ function renderFeatureCard(repo) {
 
 function renderGridCard(repo) {
   const meta = repoMeta(repo);
+  const hasExodusIcon = EXODUS_ICON_REPOS.has(repo.name.toLowerCase());
   const title = fitText(repo.name, 380, 20, 15, true);
   const descLines = wrapText(meta.description, 50, 2);
   const pillW = Math.round(estimateWidth(meta.status, 11.5, true) + 40);
@@ -356,6 +407,7 @@ function renderGridCard(repo) {
       <stop offset="0" stop-color="#1c1c20" stop-opacity=".55"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
+    ${hasExodusIcon ? EXODUS_DEFS : ''}
     <style>
       .dot { animation: pulse 2.6s ease-in-out infinite; }
       @keyframes pulse { 50% { opacity: .3; } }
@@ -369,11 +421,7 @@ function renderGridCard(repo) {
   <rect x="0.5" y="0.5" width="435" height="217" rx="19.5" fill="none" stroke="#1f1f23"/>
 
   <rect x="28" y="34" width="50" height="50" rx="13" fill="#09090b" stroke="#27272a"/>
-  <g transform="translate(9.6 4.44) scale(.62)">
-    <rect x="52" y="74" width="36" height="28" rx="6" fill="none" stroke="#ffffff" stroke-width="2.6"/>
-    <path d="M60 83l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 93h8" fill="none" stroke="#a1a1aa" stroke-width="2.6" stroke-linecap="round"/>
-  </g>
+  ${renderRepoIcon(repo, 'grid')}
 
   <rect x="${pillX}" y="47" width="${pillW}" height="24" rx="12" fill="#0b0b0d" stroke="#27272a"/>
   ${dot}
