@@ -43,13 +43,13 @@
   </g>
   <text class="name" x="168" y="103" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6">33Root</text>
   <g class="views">
-    <rect x="724" y="50" width="132" height="64" rx="32" fill="#09090b" stroke="#27272a"/>
-    <g transform="translate(742, 68) scale(1.17)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="660" y="48" width="196" height="68" rx="34" fill="#09090b" stroke="#27272a"/>
+    <g transform="translate(682, 66) scale(1.33)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2 12s3.5-6.3 10-6.3S22 12 22 12s-3.5 6.3-10 6.3S2 12 2 12z"/>
       <circle cx="12" cy="12" r="2.8"/>
     </g>
-    <text x="780" y="74" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.2">VIEWS</text>
-    <text x="780" y="101" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700">3</text>
+    <text x="728" y="87" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4">VIEWS</text>
+    <text x="830" y="94" text-anchor="end" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700">3</text>
   </g>
   <g class="stack">
     <rect x="61" y="170" width="43" height="30" rx="15" fill="#09090b" stroke="#27272a"/><text x="82.5" y="189.5" text-anchor="middle" fill="#d4d4d8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600">Go</text>

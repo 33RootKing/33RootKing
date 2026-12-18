@@ -184,7 +184,7 @@ function renderBanner(displayName, avatar, views = '0') {
   const textX = 168;
   const nameBaseline = Number((cy + nameText.size * 0.35).toFixed(1));
   const viewsText = String(views || '0');
-  const pillW = Math.max(132, Math.round(84 + Math.max(estimateWidth('VIEWS', 11.5, true) + 5, estimateWidth(viewsText, 30, true))));
+  const pillW = Math.max(196, Math.round(124 + estimateWidth(viewsText, 36, true)));
   const pillX = width - 40 - pillW;
   const round = (n) => Number(n.toFixed(1));
 
@@ -247,13 +247,13 @@ function renderBanner(displayName, avatar, views = '0') {
   </g>
   <text class="name" x="${textX}" y="${nameBaseline}" fill="#ffffff" font-family="${FONT}" font-size="${nameText.size}" font-weight="700" letter-spacing="-1.6">${esc(nameText.text)}</text>
   <g class="views">
-    <rect x="${pillX}" y="50" width="${pillW}" height="64" rx="32" fill="#09090b" stroke="#27272a"/>
-    <g transform="translate(${pillX + 18}, 68) scale(1.17)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="${pillX}" y="48" width="${pillW}" height="68" rx="34" fill="#09090b" stroke="#27272a"/>
+    <g transform="translate(${pillX + 22}, 66) scale(1.33)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2 12s3.5-6.3 10-6.3S22 12 22 12s-3.5 6.3-10 6.3S2 12 2 12z"/>
       <circle cx="12" cy="12" r="2.8"/>
     </g>
-    <text x="${pillX + 56}" y="74" fill="#a1a1aa" font-family="${FONT}" font-size="11.5" font-weight="600" letter-spacing="1.2">VIEWS</text>
-    <text x="${pillX + 56}" y="101" fill="#ffffff" font-family="${FONT}" font-size="30" font-weight="700">${esc(viewsText)}</text>
+    <text x="${pillX + 68}" y="87" fill="#a1a1aa" font-family="${FONT}" font-size="12.5" font-weight="600" letter-spacing="1.4">VIEWS</text>
+    <text x="${pillX + pillW - 26}" y="94" text-anchor="end" fill="#ffffff" font-family="${FONT}" font-size="36" font-weight="700">${esc(viewsText)}</text>
   </g>
   <g class="stack">
     ${stackSvg}
@@ -264,7 +264,6 @@ function renderBanner(displayName, avatar, views = '0') {
 const ICONS = {
   github: `<g transform="translate(23,21)" fill="#ffffff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>`,
   telegram: `<g transform="translate(23,21)" fill="#ffffff"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></g>`,
-  channel: `<g transform="translate(23,21)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></g>`,
 };
 
 function renderLinkCard({ icon, label, handle }) {
@@ -478,7 +477,7 @@ async function main() {
   const links = [
     { icon: 'github', label: 'GitHub', handle: `@${login}`, href: `https://github.com/${login}`, file: 'github.svg' },
     { icon: 'telegram', label: 'Telegram', handle: TELEGRAM_USER.handle, href: `https://t.me/${TELEGRAM_USER.username}`, file: 'telegram.svg' },
-    { icon: 'channel', label: 'Telegram channel', handle: TELEGRAM_CHANNEL.handle, href: `https://t.me/${TELEGRAM_CHANNEL.username}`, file: 'telegram-channel.svg' },
+    { icon: 'telegram', label: 'Telegram channel', handle: TELEGRAM_CHANNEL.handle, href: `https://t.me/${TELEGRAM_CHANNEL.username}`, file: 'telegram-channel.svg' },
   ];
   for (const link of links) {
     await writeFile(join(ROOT, 'assets/links', link.file), `${renderLinkCard(link)}\n`, 'utf8');
