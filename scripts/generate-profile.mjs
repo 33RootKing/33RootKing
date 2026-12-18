@@ -147,22 +147,48 @@ async function fetchAvatar(user) {
   }
 }
 
-function renderBanner(displayName, avatar) {
+async function fetchViews(username) {
+  const url = `https://komarev.com/ghpvc/?username=${encodeURIComponent(username)}&label=views&color=111111&style=flat-square`;
+  try {
+    const response = await fetch(url, { headers: { 'User-Agent': `${USERNAME}-profile-updater` } });
+    if (!response.ok) throw new Error(`views request failed (${response.status})`);
+    const svg = await response.text();
+    const texts = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((match) => match[1].trim());
+    const values = texts.filter((text) => text && text.toLowerCase() !== 'views');
+    const count = values[values.length - 1];
+    if (!count || !/^[0-9][0-9,.]*[kKmM]?$/.test(count)) throw new Error(`unexpected views value ${JSON.stringify(count)}`);
+    return count;
+  } catch (error) {
+    const existing = await readFile(join(ROOT, 'assets/banner.svg'), 'utf8').catch(() => '');
+    const match = existing.match(/<!-- views:([^ ]+) -->/);
+    if (match) {
+      console.warn(`Views fetch failed (${error.message}); keeping the previous count (${match[1]}).`);
+      return match[1];
+    }
+    console.warn(`Views fetch failed (${error.message}); using 0.`);
+    return '0';
+  }
+}
+
+function renderBanner(displayName, avatar, views = '0') {
   const name = String(displayName).trim() || USERNAME;
-  const nameWidth = estimateWidth(name, 60, true);
-  const groupWidth = 110 + 18 + nameWidth;
-  const startX = (896 - groupWidth) / 2;
-  const cx = startX + 55;
+  const nameText = fitText(name, 500, 60, 34, true);
+  const cx = 95;
   const imageX = cx - 48;
-  const textX = startX + 128;
+  const textX = 168;
+  const nameBaseline = Number((80 + nameText.size * 0.35).toFixed(1));
+  const viewsText = String(views || '0');
+  const pillW = Math.max(108, Math.round(68 + Math.max(estimateWidth('VIEWS', 10.5, true), estimateWidth(viewsText, 19, true))));
+  const pillX = 896 - 40 - pillW;
   const round = (n) => Number(n.toFixed(1));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="896" height="160" viewBox="0 0 896 160" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">${esc(name)}</title>
-  <desc id="bannerDesc">${esc(name)} profile banner with avatar</desc>
+  <desc id="bannerDesc">${esc(name)} profile banner with avatar and ${esc(viewsText)} views</desc>
+  <!-- views:${esc(viewsText)} -->
   <defs>
     <clipPath id="frame"><rect width="896" height="160" rx="20"/></clipPath>
-    <clipPath id="avatarClip"><circle cx="${round(cx)}" cy="80" r="48"/></clipPath>
+    <clipPath id="avatarClip"><circle cx="${cx}" cy="80" r="48"/></clipPath>
     <radialGradient id="halo" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#27272a" stop-opacity="0.55"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
@@ -170,18 +196,19 @@ function renderBanner(displayName, avatar) {
     <style>
       .identity { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
       .name { animation: rise .9s cubic-bezier(.2,.7,.2,1) .12s both; }
+      .views { animation: rise .9s cubic-bezier(.2,.7,.2,1) .2s both; }
       @keyframes rise {
         from { opacity: 0; transform: translateY(9px); }
         to { opacity: 1; transform: translateY(0); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .identity, .name { animation: none; }
+        .identity, .name, .views { animation: none; }
       }
     </style>
   </defs>
   <g clip-path="url(#frame)">
     <rect width="896" height="160" fill="#000000"/>
-    <circle cx="${round(cx)}" cy="80" r="150" fill="url(#halo)"/>
+    <circle cx="${cx}" cy="80" r="150" fill="url(#halo)"/>
     <path fill="#08080a">
       <animate attributeName="d" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.333;0.667;1" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1"
         values="M0 116 Q224 148 448 124 T896 122 L896 160 L0 160 Z;M0 126 Q224 98 448 118 T896 136 L896 160 L0 160 Z;M0 132 Q224 150 448 128 T896 112 L896 160 L0 160 Z;M0 116 Q224 148 448 124 T896 122 L896 160 L0 160 Z"/>
@@ -193,11 +220,20 @@ function renderBanner(displayName, avatar) {
   </g>
   <rect x="0.5" y="0.5" width="895" height="159" rx="19.5" fill="none" stroke="#1f1f23"/>
   <g class="identity">
-    <circle cx="${round(cx)}" cy="80" r="55" fill="none" stroke="#16161a" stroke-width="1"/>
-    <circle cx="${round(cx)}" cy="80" r="50" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
-    <image x="${round(imageX)}" y="32" width="96" height="96" href="data:${avatar.mime};base64,${avatar.base64}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+    <circle cx="${cx}" cy="80" r="55" fill="none" stroke="#16161a" stroke-width="1"/>
+    <circle cx="${cx}" cy="80" r="50" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
+    <image x="${imageX}" y="32" width="96" height="96" href="data:${avatar.mime};base64,${avatar.base64}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
   </g>
-  <text class="name" x="${round(textX)}" y="101" fill="#ffffff" font-family="${FONT}" font-size="60" font-weight="700" letter-spacing="-1.6">${esc(name)}</text>
+  <text class="name" x="${textX}" y="${nameBaseline}" fill="#ffffff" font-family="${FONT}" font-size="${nameText.size}" font-weight="700" letter-spacing="-1.6">${esc(nameText.text)}</text>
+  <g class="views">
+    <rect x="${pillX}" y="55" width="${pillW}" height="50" rx="25" fill="#09090b" stroke="#27272a"/>
+    <g transform="translate(${pillX + 16}, 68)" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.5-6.3 10-6.3S22 12 22 12s-3.5 6.3-10 6.3S2 12 2 12z"/>
+      <circle cx="12" cy="12" r="2.8"/>
+    </g>
+    <text x="${pillX + 50}" y="74" fill="#a1a1aa" font-family="${FONT}" font-size="10.5" font-weight="600" letter-spacing="1.1">VIEWS</text>
+    <text x="${pillX + 50}" y="95" fill="#ffffff" font-family="${FONT}" font-size="19" font-weight="700">${esc(viewsText)}</text>
+  </g>
 </svg>`;
 }
 
@@ -378,6 +414,7 @@ async function main() {
   const login = user.login || USERNAME;
   const repos = await fetchAllRepos(login);
   const avatar = await fetchAvatar(user);
+  const views = await fetchViews(login);
 
   const workRepos = repos
     .filter((repo) => !repo.fork && !repo.private && repo.name.toLowerCase() !== login.toLowerCase())
@@ -386,7 +423,7 @@ async function main() {
 
   // Banner
   await mkdir(join(ROOT, 'assets'), { recursive: true });
-  await writeFile(join(ROOT, 'assets/banner.svg'), `${renderBanner(displayName, avatar)}\n`, 'utf8');
+  await writeFile(join(ROOT, 'assets/banner.svg'), `${renderBanner(displayName, avatar, views)}\n`, 'utf8');
 
   // Link cards
   await mkdir(join(ROOT, 'assets/links'), { recursive: true });
@@ -426,8 +463,7 @@ async function main() {
 </div>`;
   markdown = replaceBlock(markdown, 'banner', bannerBody);
 
-  const linksBody = `<h3 align="center">connect</h3>
-<p align="center">
+  const linksBody = `<p align="center">
 ${links.map((link) => `  <a href="${esc(link.href)}"><img src="assets/links/${link.file}" alt="${esc(`${link.label} — ${link.handle}`)}" /></a>`).join('\n')}
 </p>`;
   markdown = replaceBlock(markdown, 'connect', linksBody);

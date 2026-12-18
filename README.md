@@ -8,7 +8,6 @@
 
 <!-- banner:end -->
 
-<h3 align="center">stack</h3>
 <p align="center">
   <img height="24" src="https://img.shields.io/badge/-Go-111111?style=flat-square&logo=go&logoColor=white" alt="Go" />
   <img height="24" src="https://img.shields.io/badge/-JavaScript-111111?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" />
@@ -24,7 +23,6 @@
 
 <!-- connect:start -->
 
-<h3 align="center">connect</h3>
 <p align="center">
   <a href="https://github.com/33RootKing"><img src="assets/links/github.svg" alt="GitHub — @33RootKing" /></a>
   <a href="https://t.me/love4xmr"><img src="assets/links/telegram.svg" alt="Telegram — @love4xmr" /></a>
@@ -54,7 +52,3 @@
 </p>
 
 <!-- work:end -->
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=33RootKing&label=views&color=111111&style=flat-square" alt="Profile views" />
-</p>
