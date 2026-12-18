@@ -184,16 +184,16 @@ const STACK_ICONS = {
 };
 
 const STACK = [
-  { label: 'Go', icon: 'go' },
-  { label: 'JavaScript', icon: 'javascript' },
-  { label: 'TypeScript', icon: 'typescript' },
-  { label: 'Python', icon: 'python' },
-  { label: 'Bash', icon: 'bash' },
-  { label: 'Bun', icon: 'bun' },
-  { label: 'Git', icon: 'git' },
-  { label: 'GitHub Actions', icon: 'githubactions' },
-  { label: 'Windows', icon: 'windows' },
-  { label: 'Linux', icon: 'linux' },
+  { label: 'Go', icon: 'go', color: '#00ADD8' },
+  { label: 'JavaScript', icon: 'javascript', color: '#F7DF1E' },
+  { label: 'TypeScript', icon: 'typescript', color: '#3178C6' },
+  { label: 'Python', icon: 'python', color: '#4B8BBE' },
+  { label: 'Bash', icon: 'bash', color: '#4EAA25' },
+  { label: 'Bun', icon: 'bun', color: '#FBF0DF' },
+  { label: 'Git', icon: 'git', color: '#F05032' },
+  { label: 'GitHub Actions', icon: 'githubactions', color: '#2088FF' },
+  { label: 'Windows', icon: 'windows', color: '#0078D4' },
+  { label: 'Linux', icon: 'linux', color: '#FCC624' },
 ];
 
 function renderBanner(displayName, avatar, views = '0') {
@@ -216,16 +216,16 @@ function renderBanner(displayName, avatar, views = '0') {
   const chipY = 170;
   const chipGap = 6;
   const chipFont = 11.5;
-  const iconSize = 14;
+  const iconSize = 16;
   const iconScale = (iconSize / 24).toFixed(4);
-  const chips = STACK.map(({ label, icon }) => ({ label, icon, width: Math.round(estimateWidth(label, chipFont, true) + 40) }));
+  const chips = STACK.map(({ label, icon, color }) => ({ label, icon, color, width: Math.round(estimateWidth(label, chipFont, true) + 40) }));
   const chipsWidth = chips.reduce((sum, chip) => sum + chip.width, 0) + chipGap * (chips.length - 1);
   let chipX = (width - chipsWidth) / 2;
   const stackSvg = chips
     .map((chip) => {
       const x = chipX;
       chipX += chip.width + chipGap;
-      return `<rect x="${round(x)}" y="${chipY}" width="${chip.width}" height="${chipH}" rx="15" fill="#09090b" stroke="#27272a"/><g transform="translate(${round(x + 10)}, ${chipY + 8}) scale(${iconScale})" fill="#ffffff">${STACK_ICONS[chip.icon]}</g><text x="${round(x + 29)}" y="${chipY + 19}" fill="#d4d4d8" font-family="${FONT}" font-size="${chipFont}" font-weight="600">${esc(chip.label)}</text>`;
+      return `<rect x="${round(x)}" y="${chipY}" width="${chip.width}" height="${chipH}" rx="15" fill="#09090b" stroke="#27272a"/><g transform="translate(${round(x + 9)}, ${chipY + 7}) scale(${iconScale})" fill="${chip.color}">${STACK_ICONS[chip.icon]}</g><text x="${round(x + 30)}" y="${chipY + 19}" fill="#d4d4d8" font-family="${FONT}" font-size="${chipFont}" font-weight="600">${esc(chip.label)}</text>`;
     })
     .join('\n    ');
 
@@ -542,10 +542,10 @@ ${links.map((link) => `  <a href="${esc(link.href)}"><img src="assets/links/${li
 </p>`;
   markdown = replaceBlock(markdown, 'connect', linksBody);
 
-  let workBody = `<h3 align="center">selected work</h3>`;
+  let workBody;
   if (layout === 'feature') {
     const item = generated[0];
-    workBody += `\n<p align="center">
+    workBody = `<p align="center">
   <a href="${esc(item.repo.html_url)}">
     <img width="100%" src="assets/selected-work/${item.file}" alt="${esc(`${item.repo.name} — ${item.meta.status} — ${item.meta.starsText}`)}" />
   </a>
@@ -563,9 +563,9 @@ ${pair
   .join('\n')}
 </p>`);
     }
-    workBody += `\n${rows.join('\n')}`;
+    workBody = rows.join('\n');
   } else {
-    workBody += `\n<p align="center"><sub>No public repositories yet.</sub></p>`;
+    workBody = `<p align="center"><sub>No public repositories yet.</sub></p>`;
   }
   markdown = replaceBlock(markdown, 'work', workBody);
 
