@@ -26,8 +26,11 @@
 
 <p align="center">
   <a href="https://github.com/33RootKing/Exodus-wallet-injection">
-    <img width="100%" src="assets/selected-work/exodus-wallet-injection.svg" alt="Exodus-wallet-injection — in development — 0 stars" />
+    <img width="100%" src="assets/selected-work/exodus-wallet-injection.svg" alt="Exodus-wallet-injection — 0 stars" />
   </a>
 </p>
 
 <!-- work:end -->
+
+<!-- live view counter pixel: counts profile views; the workflow keeps assets/banner.svg in sync -->
+<img src="https://komarev.com/ghpvc/?username=33RootKing&style=pixel" alt="" width="1" height="1" />

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="896" height="176" viewBox="0 0 896 176" role="img" aria-labelledby="workTitle workDesc">
   <title id="workTitle">Exodus-wallet-injection</title>
-  <desc id="workDesc">in development. Windows / Electron reverse engineering and automation proof of concept. 0 stars.</desc>
+  <desc id="workDesc">Windows / Electron reverse engineering and automation proof of concept. 0 stars.</desc>
   <defs>
     <clipPath id="cardClip"><rect width="896" height="176" rx="20"/></clipPath>
     <radialGradient id="cardHalo" cx="50%" cy="50%" r="50%">
@@ -11,11 +11,6 @@
       <stop stop-color="#0B46F9"/>
       <stop offset="1" stop-color="#BBFBE0"/>
     </linearGradient>
-    <style>
-      .dot { animation: pulse 2.6s ease-in-out infinite; }
-      @keyframes pulse { 50% { opacity: .3; } }
-      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
-    </style>
   </defs>
   <g clip-path="url(#cardClip)">
     <rect width="896" height="176" fill="#000000"/>
@@ -29,15 +24,13 @@
   <text x="132" y="64" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-.4">Exodus-wallet-injection</text>
   <text x="132" y="98" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400">Windows / Electron reverse engineering and automation proof of concept</text>
 
-  <rect x="132" y="122" width="142" height="28" rx="14" fill="#0b0b0d" stroke="#27272a"/>
-  <circle class="dot" cx="147" cy="136" r="3" fill="#ffffff"/>
-  <text x="156" y="140.5" fill="#d4d4d8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600">in development</text>
+  
 
-  <g transform="translate(3 0)"><path d="M294 129.5l2.28 4.62 5.1.74-3.69 3.6.87 5.08L294 141.14l-4.56 2.4.87-5.08-3.69-3.6 5.1-.74z" fill="#ffffff"/></g>
-  <text x="314" y="140.5" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500">0 stars</text>
+  <g transform="translate(-154.6 0)"><path d="M294 129.5l2.28 4.62 5.1.74-3.69 3.6.87 5.08L294 141.14l-4.56 2.4.87-5.08-3.69-3.6 5.1-.74z" fill="#ffffff"/></g>
+  <text x="156.4" y="140.5" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500">0 stars</text>
 
-  <circle cx="380" cy="136" r="4" fill="#00add8"/>
-  <text x="392" y="140.5" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500">Go</text>
+  <circle cx="223" cy="136" r="4" fill="#00add8"/>
+  <text x="235" y="140.5" fill="#a1a1aa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500">Go</text>
 
   <circle cx="848" cy="88" r="19" fill="#09090b" stroke="#27272a"/>
   <path d="M842 94l12-12M845 82h9v9" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>

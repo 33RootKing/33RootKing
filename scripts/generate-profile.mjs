@@ -302,6 +302,11 @@ function renderLinkCard({ icon, label, handle }) {
 </svg>`;
 }
 
+const ARCHIVE_BG = '#1b1409';
+const ARCHIVE_BORDER = '#9e6a03';
+const ARCHIVE_FG = '#e3b341';
+const ARCHIVE_ICON = `<path fill="${ARCHIVE_FG}" d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v1.5A1.75 1.75 0 0 1 14.25 6H1.75A1.75 1.75 0 0 1 0 4.25ZM1.75 7a.75.75 0 0 1 .75.75v5.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-5.5a.75.75 0 0 1 1.5 0v5.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25v-5.5A.75.75 0 0 1 1.75 7Zm0-4.5a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25ZM6.25 8h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5Z"/>`;
+
 const EXODUS_ICON_REPOS = new Set(['exodus-wallet-injection']);
 
 const EXODUS_DEFS = `<linearGradient id="exodusGrad" x1="256.9" y1="320.6" x2="171.3" y2="-32.9" gradientUnits="userSpaceOnUse">
@@ -333,7 +338,7 @@ function repoMeta(repo) {
   const rawDescription = DESCRIPTION_OVERRIDES[key] ?? repo.description ?? 'No description provided';
   const description = String(rawDescription).replace(/\s+/g, ' ').trim() || 'No description provided';
   const archived = Boolean(repo.archived);
-  const status = archived ? 'archived' : 'in development';
+  const status = archived ? 'archived' : '';
   const stars = Number(repo.stargazers_count || 0);
   const starsText = `${stars} star${stars === 1 ? '' : 's'}`;
   const language = repo.language || '';
@@ -347,13 +352,15 @@ function renderFeatureCard(repo) {
   const title = fitText(repo.name, 640, 27, 18, true);
   const descLines = wrapText(meta.description, 76, 2);
   const descY = descLines.length === 1 ? [98] : [85, 103];
-  const pillW = Math.round(estimateWidth(meta.status, 12.5, true) + 54);
-  const starCx = 132 + pillW + 23;
+  const pillW = Math.round(estimateWidth(meta.status, 12.5, true) + 44);
+  const starCx = meta.archived ? 132 + pillW + 23 : 139.4;
   const starTextX = starCx + 17;
   const langDotX = Math.round(starTextX + estimateWidth(meta.starsText, 13, true) + 25);
-  const dot = meta.archived
-    ? `<circle cx="147" cy="136" r="3" fill="#71717a"/>`
-    : `<circle class="dot" cx="147" cy="136" r="3" fill="#ffffff"/>`;
+  const statusPill = meta.archived
+    ? `<rect x="132" y="122" width="${pillW}" height="28" rx="14" fill="${ARCHIVE_BG}" stroke="${ARCHIVE_BORDER}"/>
+  <g transform="translate(144 130) scale(.75)">${ARCHIVE_ICON}</g>
+  <text x="162" y="140.5" fill="${ARCHIVE_FG}" font-family="${FONT}" font-size="12.5" font-weight="600">archived</text>`
+    : '';
   const lang = meta.language
     ? `<circle cx="${langDotX}" cy="136" r="4" fill="${meta.color}"/>\n  <text x="${langDotX + 12}" y="140.5" fill="#a1a1aa" font-family="${FONT}" font-size="13" font-weight="500">${esc(meta.language)}</text>`
     : '';
@@ -364,7 +371,7 @@ function renderFeatureCard(repo) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="896" height="176" viewBox="0 0 896 176" role="img" aria-labelledby="workTitle workDesc">
   <title id="workTitle">${esc(repo.name)}</title>
-  <desc id="workDesc">${esc(`${meta.status}. ${meta.description}. ${meta.starsText}.`)}</desc>
+  <desc id="workDesc">${esc(`${meta.archived ? 'Archived. ' : ''}${meta.description}. ${meta.starsText}.`)}</desc>
   <defs>
     <clipPath id="cardClip"><rect width="896" height="176" rx="20"/></clipPath>
     <radialGradient id="cardHalo" cx="50%" cy="50%" r="50%">
@@ -372,11 +379,6 @@ function renderFeatureCard(repo) {
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     ${hasExodusIcon ? EXODUS_DEFS : ''}
-    <style>
-      .dot { animation: pulse 2.6s ease-in-out infinite; }
-      @keyframes pulse { 50% { opacity: .3; } }
-      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
-    </style>
   </defs>
   <g clip-path="url(#cardClip)">
     <rect width="896" height="176" fill="#000000"/>
@@ -390,9 +392,7 @@ function renderFeatureCard(repo) {
   <text x="132" y="${descLines.length === 1 ? 64 : 55}" fill="#ffffff" font-family="${FONT}" font-size="${title.size}" font-weight="700" letter-spacing="-.4">${esc(title.text)}</text>
   ${descSvg}
 
-  <rect x="132" y="122" width="${pillW}" height="28" rx="14" fill="#0b0b0d" stroke="#27272a"/>
-  ${dot}
-  <text x="156" y="140.5" fill="${meta.archived ? '#a1a1aa' : '#d4d4d8'}" font-family="${FONT}" font-size="12.5" font-weight="600">${esc(meta.status)}</text>
+  ${statusPill}
 
   <g transform="translate(${starCx - 294} 0)"><path d="M294 129.5l2.28 4.62 5.1.74-3.69 3.6.87 5.08L294 141.14l-4.56 2.4.87-5.08-3.69-3.6 5.1-.74z" fill="#ffffff"/></g>
   <text x="${starTextX}" y="140.5" fill="#a1a1aa" font-family="${FONT}" font-size="13" font-weight="500">${esc(meta.starsText)}</text>
@@ -409,13 +409,15 @@ function renderGridCard(repo) {
   const hasExodusIcon = EXODUS_ICON_REPOS.has(repo.name.toLowerCase());
   const title = fitText(repo.name, 380, 20, 15, true);
   const descLines = wrapText(meta.description, 50, 2);
-  const pillW = Math.round(estimateWidth(meta.status, 11.5, true) + 40);
+  const pillW = Math.round(estimateWidth(meta.status, 11.5, true) + 39);
   const pillX = 436 - 28 - pillW;
   const starTextX = 52;
   const langDotX = Math.round(starTextX + estimateWidth(meta.starsText, 12.5, true) + 20);
-  const dot = meta.archived
-    ? `<circle cx="${pillX + 13}" cy="59" r="3" fill="#71717a"/>`
-    : `<circle class="dot" cx="${pillX + 13}" cy="59" r="3" fill="#ffffff"/>`;
+  const statusPill = meta.archived
+    ? `<rect x="${pillX}" y="47" width="${pillW}" height="24" rx="12" fill="${ARCHIVE_BG}" stroke="${ARCHIVE_BORDER}"/>
+  <g transform="translate(${pillX + 11} 54) scale(.625)">${ARCHIVE_ICON}</g>
+  <text x="${pillX + 25}" y="63.5" fill="${ARCHIVE_FG}" font-family="${FONT}" font-size="11.5" font-weight="600">archived</text>`
+    : '';
   const lang = meta.language
     ? `<circle cx="${langDotX}" cy="192" r="4" fill="${meta.color}"/>\n  <text x="${langDotX + 12}" y="196.5" fill="#a1a1aa" font-family="${FONT}" font-size="12.5" font-weight="500">${esc(meta.language)}</text>`
     : '';
@@ -425,7 +427,7 @@ function renderGridCard(repo) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="436" height="218" viewBox="0 0 436 218" role="img" aria-labelledby="workTitle workDesc">
   <title id="workTitle">${esc(repo.name)}</title>
-  <desc id="workDesc">${esc(`${meta.status}. ${meta.description}. ${meta.starsText}.`)}</desc>
+  <desc id="workDesc">${esc(`${meta.archived ? 'Archived. ' : ''}${meta.description}. ${meta.starsText}.`)}</desc>
   <defs>
     <clipPath id="cardClip"><rect width="436" height="218" rx="20"/></clipPath>
     <radialGradient id="cardHalo" cx="50%" cy="50%" r="50%">
@@ -433,11 +435,6 @@ function renderGridCard(repo) {
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     ${hasExodusIcon ? EXODUS_DEFS : ''}
-    <style>
-      .dot { animation: pulse 2.6s ease-in-out infinite; }
-      @keyframes pulse { 50% { opacity: .3; } }
-      @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
-    </style>
   </defs>
   <g clip-path="url(#cardClip)">
     <rect width="436" height="218" fill="#000000"/>
@@ -448,9 +445,7 @@ function renderGridCard(repo) {
   <rect x="28" y="34" width="50" height="50" rx="13" fill="#09090b" stroke="#27272a"/>
   ${renderRepoIcon(repo, 'grid')}
 
-  <rect x="${pillX}" y="47" width="${pillW}" height="24" rx="12" fill="#0b0b0d" stroke="#27272a"/>
-  ${dot}
-  <text x="${pillX + 21}" y="63.5" fill="${meta.archived ? '#a1a1aa' : '#d4d4d8'}" font-family="${FONT}" font-size="11.5" font-weight="600">${esc(meta.status)}</text>
+  ${statusPill}
 
   <text x="28" y="116" fill="#ffffff" font-family="${FONT}" font-size="${title.size}" font-weight="700" letter-spacing="-.3">${esc(title.text)}</text>
   ${descSvg}
@@ -467,6 +462,10 @@ function renderGridCard(repo) {
 
 function slugify(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'repo';
+}
+
+function workAlt({ repo, meta }) {
+  return [repo.name, ...(meta.archived ? ['archived'] : []), meta.starsText].join(' — ');
 }
 
 function markerBlock(name, body) {
@@ -546,7 +545,7 @@ ${links.map((link) => `  <a href="${esc(link.href)}"><img src="assets/links/${li
     const item = generated[0];
     workBody = `<p align="center">
   <a href="${esc(item.repo.html_url)}">
-    <img width="100%" src="assets/selected-work/${item.file}" alt="${esc(`${item.repo.name} — ${item.meta.status} — ${item.meta.starsText}`)}" />
+    <img width="100%" src="assets/selected-work/${item.file}" alt="${esc(workAlt(item))}" />
   </a>
 </p>`;
   } else if (generated.length > 1) {
@@ -557,7 +556,7 @@ ${links.map((link) => `  <a href="${esc(link.href)}"><img src="assets/links/${li
 ${pair
   .map(
     (item) =>
-      `  <a href="${esc(item.repo.html_url)}"><img align="top" width="48%" src="assets/selected-work/${item.file}" alt="${esc(`${item.repo.name} — ${item.meta.status} — ${item.meta.starsText}`)}" /></a>`,
+      `  <a href="${esc(item.repo.html_url)}"><img align="top" width="48%" src="assets/selected-work/${item.file}" alt="${esc(workAlt(item))}" /></a>`,
   )
   .join('\n')}
 </p>`);
